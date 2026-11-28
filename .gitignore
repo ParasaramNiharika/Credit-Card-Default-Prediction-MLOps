@@ -1,0 +1,28 @@
+# Virtual environment
+myvenv/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# MLflow
+mlflow.db
+mlruns/
+
+# Generated models and artifacts
+*.pkl
+artifacts/
+
+# Dataset
+Credit Card Defaulter Prediction.csv
+data/raw/
+data/ingested/
+data/processed/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
