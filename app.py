@@ -596,7 +596,6 @@ with tab_metrics:
             "Model comparison report not found."
         )
 
-
 # =========================================================
 # TAB 3: DATA DRIFT MONITORING
 # =========================================================
@@ -607,8 +606,9 @@ with tab_monitoring:
 
     st.write(
         "Compare production customer inputs against the "
-        "training reference dataset using the "
-        "Kolmogorov-Smirnov two-sample test."
+        "training reference dataset using KS tests for "
+        "numerical features and Chi-square tests for "
+        "categorical features."
     )
 
     run_check = st.button(
@@ -617,18 +617,11 @@ with tab_monitoring:
     )
 
     try:
-
-        log_df = load_inference_logs(
-            INFERENCE_LOG_PATH
-        )
+        log_df = load_inference_logs(INFERENCE_LOG_PATH)
 
     except Exception as error:
-
         log_df = pd.DataFrame()
-
-        st.error(
-            f"Unable to load inference logs: {error}"
-        )
+        st.error(f"Unable to load inference logs: {error}")
 
     if not log_df.empty:
 
@@ -648,7 +641,6 @@ with tab_monitoring:
             if ref_path.exists():
 
                 try:
-
                     ref_df = pd.read_csv(ref_path)
 
                     report = analyze_drift(
@@ -659,16 +651,9 @@ with tab_monitoring:
                     st.divider()
 
                     if report["dataset_drift_detected"]:
-
-                        st.error(
-                            "⚠️ DATA DRIFT DETECTED"
-                        )
-
+                        st.error("⚠️ DATA DRIFT DETECTED")
                     else:
-
-                        st.success(
-                            "✅ HEALTHY DATA DISTRIBUTION"
-                        )
+                        st.success("✅ HEALTHY DATA DISTRIBUTION")
 
                     col1, col2 = st.columns(2)
 
@@ -688,54 +673,79 @@ with tab_monitoring:
                     # Feature-level drift report
                     drift_rows = []
 
-                    for feature, details in report[
-                        "features"
-                    ].items():
+                    for feature, details in report["features"].items():
 
-                        drift_rows.append(
-                            {
-                                "Feature": feature,
-
-                                "Status": (
-                                    "DRIFT"
-                                    if details["drift_detected"]
-                                    else "HEALTHY"
-                                ),
-
-                                "P-value": round(
-                                    details["p_value"],
-                                    4,
-                                ),
-
-                               "Test Statistic": round(
-    details.get("ks_statistic", details.get("chi_square_statistic", 0)),
-    4,
-),
-
-                                "Reference Mean": round(
-                                    details["reference_mean"],
-                                    2,
-                                ),
-
-                                "Production Mean": round(
-                                    details["current_mean"],
-                                    2,
-                                ),
-
-                                "Mean Shift": round(
-                                    details["mean_shift"],
-                                    2,
-                                ),
-                            }
+                        feature_type = details.get(
+                            "feature_type",
+                            "unknown",
                         )
 
-                    drift_df = pd.DataFrame(
-                        drift_rows
-                    )
+                        if feature_type == "numerical":
+                            test_statistic = details.get(
+                                "ks_statistic",
+                                0,
+                            )
+                        else:
+                            test_statistic = details.get(
+                                "chi_square_statistic",
+                                0,
+                            )
 
-                    st.subheader(
-                        "Feature-Level Drift Report"
-                    )
+                        reference_mean = details.get(
+                            "reference_mean"
+                        )
+
+                        current_mean = details.get(
+                            "current_mean"
+                        )
+
+                        mean_shift = details.get(
+                            "mean_shift"
+                        )
+
+                        drift_rows.append({
+                            "Feature": feature,
+
+                            "Feature Type": feature_type.title(),
+
+                            "Status": (
+                                "DRIFT"
+                                if details.get("drift_detected", False)
+                                else "HEALTHY"
+                            ),
+
+                            "P-value": round(
+                                float(details.get("p_value", 0)),
+                                4,
+                            ),
+
+                            "Test Statistic": round(
+                                float(test_statistic),
+                                4,
+                            ),
+
+                            "Reference Mean": (
+                                round(float(reference_mean), 2)
+                                if reference_mean is not None
+                                else "N/A"
+                            ),
+
+                            "Production Mean": (
+                                round(float(current_mean), 2)
+                                if current_mean is not None
+                                else "N/A"
+                            ),
+
+                            "Mean Shift": (
+                                round(float(mean_shift), 2)
+                                if mean_shift is not None
+                                else "N/A"
+                            ),
+                        })
+
+                    drift_df = pd.DataFrame(drift_rows)
+
+                    st.subheader("Feature-Level Drift Report")
 
                     st.dataframe(
                         drift_df,
@@ -743,19 +753,16 @@ with tab_monitoring:
                     )
 
                 except Exception as error:
-
                     st.error(
                         f"Drift analysis failed: {error}"
                     )
 
             else:
-
                 st.warning(
                     "Reference dataset not found."
                 )
 
         else:
-
             st.info(
                 "Click Run Drift Check to analyze production data."
             )
@@ -764,18 +771,17 @@ with tab_monitoring:
         with st.expander(
             "View Recent Production Logs (Last 10 Requests)"
         ):
-
             st.dataframe(
                 log_df.tail(10),
                 use_container_width=True,
             )
 
     else:
-
         st.info(
             "No production predictions logged yet. "
             "Go to Live Prediction and submit a customer record."
         )
+
 
 
 # =========================================================
