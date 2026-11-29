@@ -129,7 +129,7 @@ def load_reference_data():
 # LOAD REPORTS
 # =========================================================
 
-@st.cache_data
+@st.cache_data(ttl=60)
 def load_reports():
 
     selection = None
@@ -529,11 +529,11 @@ with tab_metrics:
         metric_columns = st.columns(4)
 
         metric_names = [
-            "accuracy",
-            "precision",
-            "recall",
-            "f1_score",
-        ]
+    "accuracy",
+    "precision_macro",
+    "recall_macro",
+    "f1_macro",
+]
 
         for index, metric_name in enumerate(metric_names):
 
