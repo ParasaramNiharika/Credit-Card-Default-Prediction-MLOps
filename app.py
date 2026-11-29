@@ -707,10 +707,10 @@ with tab_monitoring:
                                     4,
                                 ),
 
-                                "KS Statistic": round(
-                                    details["ks_statistic"],
-                                    4,
-                                ),
+                               "Test Statistic": round(
+    details.get("ks_statistic", details.get("chi_square_statistic", 0)),
+    4,
+),
 
                                 "Reference Mean": round(
                                     details["reference_mean"],
