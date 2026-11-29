@@ -1,28 +1,25 @@
-# Virtual environment
 myvenv/
 venv/
 .venv/
-
-# Python cache
 __pycache__/
 *.py[cod]
-
-# MLflow
+.pytest_cache/
 mlflow.db
 mlruns/
-
-# Generated models and artifacts
-*.pkl
 artifacts/
-
-# Dataset
 Credit Card Defaulter Prediction.csv
 data/raw/
 data/ingested/
-data/processed/
-
-# Jupyter
+data/processed/*
+!data/processed/train.csv
+*.pkl
+!models/
+models/*
+!models/model.pkl
+.env
+.streamlit/secrets.toml
 .ipynb_checkpoints/
 
-# Environment variables
-.env
+data/processed/train.csv
+
+data/monitoring/

@@ -8,7 +8,7 @@ import pandas as pd
 # ============================================================
 
 RAW_PATH = Path(
-    "D:\Credit_Card_DP\src\data_ingestion.py"
+    "D:/Credit_Card_DP/Credit Card Defaulter Prediction.csv"
 )
 
 OUTPUT_PATH = Path(

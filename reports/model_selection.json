@@ -1,0 +1,127 @@
+{
+    "champion_model": "DecisionTree",
+    "champion_validation_accuracy": 0.8206655695357814,
+    "champion_accuracy_gap_pct": 0.09492200723399957,
+    "champion_model_path": "D:\\Credit_Card_DP\\models\\DecisionTree.pkl",
+    "all_models": [
+        {
+            "model_name": "LogisticRegression",
+            "best_params": {
+                "C": 9.189728709542214,
+                "class_weight": null,
+                "solver": "liblinear"
+            },
+            "training_time_seconds": 0.43262609999752993,
+            "prediction_time_ms": 6.761280000500847,
+            "model_size_mb": 0.0057125091552734375,
+            "training_accuracy": 0.8105706657767395,
+            "train_accuracy_cv": 0.8106227949210002,
+            "validation_accuracy": 0.8098614665620868,
+            "accuracy_gap_pct": 0.07613283589134046,
+            "model_path": "D:\\Credit_Card_DP\\models\\LogisticRegression.pkl"
+        },
+        {
+            "model_name": "RandomForest",
+            "best_params": {
+                "n_estimators": 59,
+                "max_depth": 10,
+                "min_samples_split": 5,
+                "min_samples_leaf": 2,
+                "class_weight": null
+            },
+            "training_time_seconds": 0.8460756666681846,
+            "prediction_time_ms": 44.80966000119224,
+            "model_size_mb": 3.495631217956543,
+            "training_accuracy": 0.8542883363924578,
+            "train_accuracy_cv": 0.8580636023552847,
+            "validation_accuracy": 0.8205819404947878,
+            "accuracy_gap_pct": 3.748166186049684,
+            "model_path": "D:\\Credit_Card_DP\\models\\RandomForest.pkl",
+            "selection_score": 0.6361788434663973
+        },
+        {
+            "model_name": "DecisionTree",
+            "best_params": {
+                "max_depth": 3,
+                "min_samples_split": 2,
+                "min_samples_leaf": 1,
+                "class_weight": null
+            },
+            "training_time_seconds": 0.208524766669143,
+            "prediction_time_ms": 6.777559999318328,
+            "model_size_mb": 0.007007598876953125,
+            "training_accuracy": 0.821833806107125,
+            "train_accuracy_cv": 0.8216147896081214,
+            "validation_accuracy": 0.8206655695357814,
+            "accuracy_gap_pct": 0.09492200723399957,
+            "model_path": "D:\\Credit_Card_DP\\models\\DecisionTree.pkl",
+            "selection_score": 0.03747383545915252
+        },
+        {
+            "model_name": "SVC",
+            "best_params": {
+                "C": 0.9574922744985958,
+                "kernel": "rbf",
+                "class_weight": null,
+                "gamma": "auto"
+            },
+            "training_time_seconds": 25.454311133330823,
+            "prediction_time_ms": 59.427380000124685,
+            "model_size_mb": 2.6823177337646484,
+            "training_accuracy": 0.8234607041548473,
+            "train_accuracy_cv": 0.8233876853460564,
+            "validation_accuracy": 0.8194139354763493,
+            "accuracy_gap_pct": 0.39737498697071105,
+            "model_path": "D:\\Credit_Card_DP\\models\\SVC.pkl",
+            "selection_score": 0.9069337200086758
+        },
+        {
+            "model_name": "GaussianNB",
+            "best_params": {
+                "var_smoothing": 2.822539969666646e-08
+            },
+            "training_time_seconds": 0.13407353333119923,
+            "prediction_time_ms": 14.133459997538012,
+            "model_size_mb": 0.0063343048095703125,
+            "training_accuracy": 0.30260303687635576,
+            "train_accuracy_cv": 0.3023735355188784,
+            "validation_accuracy": 0.3019772456272461,
+            "accuracy_gap_pct": 0.039628989163231765,
+            "model_path": "D:\\Credit_Card_DP\\models\\GaussianNB.pkl"
+        },
+        {
+            "model_name": "KNN",
+            "best_params": {
+                "n_neighbors": 12,
+                "weights": "uniform",
+                "p": 1
+            },
+            "training_time_seconds": 0.15103713333519408,
+            "prediction_time_ms": 43.874219998542685,
+            "model_size_mb": 6.040831565856934,
+            "training_accuracy": 0.8229184048056065,
+            "train_accuracy_cv": 0.82355454266021,
+            "validation_accuracy": 0.8050224929232448,
+            "accuracy_gap_pct": 1.8532049736965206,
+            "model_path": "D:\\Credit_Card_DP\\models\\KNN.pkl"
+        },
+        {
+            "model_name": "GradientBoosting",
+            "best_params": {
+                "n_estimators": 74,
+                "learning_rate": 0.049400826770164254,
+                "max_depth": 4,
+                "subsample": 0.7552246419733264
+            },
+            "training_time_seconds": 7.025605266666389,
+            "prediction_time_ms": 6.956799999170471,
+            "model_size_mb": 0.19051742553710938,
+            "training_accuracy": 0.829175704989154,
+            "train_accuracy_cv": 0.8297909867032127,
+            "validation_accuracy": 0.8216665774867176,
+            "accuracy_gap_pct": 0.8124409216495154,
+            "model_path": "D:\\Credit_Card_DP\\models\\GradientBoosting.pkl",
+            "selection_score": 0.1397223363213054
+        }
+    ]
+}
