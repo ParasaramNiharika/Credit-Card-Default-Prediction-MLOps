@@ -1,0 +1,162 @@
+{
+    "champion_model": "GradientBoosting",
+    "selection_basis": "Highest cross-validation accuracy from the model-building stage. Test metrics are used only for final evaluation and comparison.",
+    "champion_cv_accuracy": 0.8242380952380953,
+    "all_models_test_metrics": {
+        "LogisticRegression": {
+            "accuracy": 0.8147839145669948,
+            "precision_macro": 0.7754736153791839,
+            "recall_macro": 0.616000117638656,
+            "f1_macro": 0.636847839046395
+        },
+        "RandomForest": {
+            "accuracy": 0.8403136993158685,
+            "precision_macro": 0.8019080739941469,
+            "recall_macro": 0.6885390539331224,
+            "f1_macro": 0.7196195630254565
+        },
+        "DecisionTree": {
+            "accuracy": 0.824128149507759,
+            "precision_macro": 0.7659397483795165,
+            "recall_macro": 0.6627604330783096,
+            "f1_macro": 0.6891647681799054
+        },
+        "SVC": {
+            "accuracy": 0.821792090772568,
+            "precision_macro": 0.7639873200699483,
+            "recall_macro": 0.6545120726670784,
+            "f1_macro": 0.6805460059940635
+        },
+        "GaussianNB": {
+            "accuracy": 0.30135157683964625,
+            "precision_macro": 0.5717504578149484,
+            "recall_macro": 0.5368482083212543,
+            "f1_macro": 0.2905938850888168
+        },
+        "KNN": {
+            "accuracy": 0.8164525279492741,
+            "precision_macro": 0.7491915197970365,
+            "recall_macro": 0.6491941752059727,
+            "f1_macro": 0.6733082378873837
+        },
+        "GradientBoosting": {
+            "accuracy": 0.824461872184215,
+            "precision_macro": 0.7675464484807768,
+            "recall_macro": 0.6621648873819937,
+            "f1_macro": 0.688785973087441
+        }
+    },
+    "champion_classification_report": {
+        "0": {
+            "precision": 0.8421351504826803,
+            "recall": 0.953289050782087,
+            "f1-score": 0.8942713567839196,
+            "support": 4667.0
+        },
+        "1": {
+            "precision": 0.6929577464788732,
+            "recall": 0.37104072398190047,
+            "f1-score": 0.48330058939096265,
+            "support": 1326.0
+        },
+        "accuracy": 0.824461872184215,
+        "macro avg": {
+            "precision": 0.7675464484807768,
+            "recall": 0.6621648873819937,
+            "f1-score": 0.688785973087441,
+            "support": 5993.0
+        },
+        "weighted avg": {
+            "precision": 0.8091284363647012,
+            "recall": 0.824461872184215,
+            "f1-score": 0.8033407314605321,
+            "support": 5993.0
+        }
+    },
+    "model_comparison": [
+        {
+            "model_name": "LogisticRegression",
+            "cv_accuracy": 0.8120952380952381,
+            "train_accuracy": 0.8134761904761905,
+            "test_accuracy": 0.8147839145669948,
+            "precision_macro": 0.7754736153791839,
+            "recall_macro": 0.616000117638656,
+            "f1_macro": 0.636847839046395,
+            "train_time": 0.31927579999864975,
+            "test_time": 0.02612310000040452,
+            "model_size": 5962.0
+        },
+        {
+            "model_name": "RandomForest",
+            "cv_accuracy": 0.8205714285714286,
+            "train_accuracy": 0.8537619047619047,
+            "test_accuracy": 0.8403136993158685,
+            "precision_macro": 0.8019080739941469,
+            "recall_macro": 0.6885390539331224,
+            "f1_macro": 0.7196195630254565,
+            "train_time": 1.6311476000009861,
+            "test_time": 0.10559959999955026,
+            "model_size": 14292075.0
+        },
+        {
+            "model_name": "DecisionTree",
+            "cv_accuracy": 0.8183333333333334,
+            "train_accuracy": 0.8291428571428572,
+            "test_accuracy": 0.824128149507759,
+            "precision_macro": 0.7659397483795165,
+            "recall_macro": 0.6627604330783096,
+            "f1_macro": 0.6891647681799054,
+            "train_time": 0.3420021000001725,
+            "test_time": 0.022976499998549116,
+            "model_size": 18180.0
+        },
+        {
+            "model_name": "SVC",
+            "cv_accuracy": 0.8212380952380952,
+            "train_accuracy": 0.8274285714285714,
+            "test_accuracy": 0.821792090772568,
+            "precision_macro": 0.7639873200699483,
+            "recall_macro": 0.6545120726670784,
+            "f1_macro": 0.6805460059940635,
+            "train_time": 31.793830900000103,
+            "test_time": 11.935146499999973,
+            "model_size": 2483078.0
+        },
+        {
+            "model_name": "GaussianNB",
+            "cv_accuracy": 0.3039047619047619,
+            "train_accuracy": 0.3047619047619048,
+            "test_accuracy": 0.30135157683964625,
+            "precision_macro": 0.5717504578149484,
+            "recall_macro": 0.5368482083212543,
+            "f1_macro": 0.2905938850888168,
+            "train_time": 0.24190879999878234,
+            "test_time": 0.03825700000015786,
+            "model_size": 6626.0
+        },
+        {
+            "model_name": "KNN",
+            "cv_accuracy": 0.811952380952381,
+            "train_accuracy": 0.8235714285714286,
+            "test_accuracy": 0.8164525279492741,
+            "precision_macro": 0.7491915197970365,
+            "recall_macro": 0.6491941752059727,
+            "f1_macro": 0.6733082378873837,
+            "train_time": 0.18777850000151375,
+            "test_time": 0.7488769000010507,
+            "model_size": 5549647.0
+        },
+        {
+            "model_name": "GradientBoosting",
+            "cv_accuracy": 0.8242380952380953,
+            "train_accuracy": 0.8276666666666667,
+            "test_accuracy": 0.824461872184215,
+            "precision_macro": 0.7675464484807768,
+            "recall_macro": 0.6621648873819937,
+            "f1_macro": 0.688785973087441,
+            "train_time": 6.885842300000149,
+            "test_time": 0.03948990000026242,
+            "model_size": 102222.0
+        }
+    ]
+}

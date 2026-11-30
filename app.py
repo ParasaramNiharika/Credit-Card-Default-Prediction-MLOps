@@ -1,4 +1,3 @@
-
 """
 Streamlit serving application for the Credit Card Default Prediction MLOps Pipeline.
 
@@ -75,9 +74,6 @@ FEATURES = [
 TARGET = "default"
 
 INTEGER_FEATURES = [
-    "SEX",
-    "EDUCATION",
-    "MARRIAGE",
     "AGE",
     "PAY_0",
     "PAY_2",
@@ -184,29 +180,45 @@ def create_input_data(reference_df):
 
         column = columns[index % 3]
 
-        # Default value
         default_value = 0.0
 
-        # Safely calculate numeric median
         if (
             reference_df is not None
             and feature in reference_df.columns
         ):
-
             numeric_series = pd.to_numeric(
                 reference_df[feature],
                 errors="coerce"
             ).dropna()
 
             if not numeric_series.empty:
-
-                default_value = float(
-                    numeric_series.median()
-                )
+                default_value = float(numeric_series.median())
 
         with column:
 
-            if feature in INTEGER_FEATURES:
+            if feature in ["SEX", "EDUCATION", "MARRIAGE"]:
+
+                if reference_df is None or feature not in reference_df.columns:
+                    st.error(
+                        "Reference training data is missing. "
+                        "Please check data/processed/train.csv."
+                    )
+                    st.stop()
+
+                options = sorted(
+                    reference_df[feature].dropna().unique().tolist()
+                )
+
+                if not options:
+                    st.error(f"No available categories found for {feature}.")
+                    st.stop()
+
+                input_values[feature] = st.selectbox(
+                    feature,
+                    options=options,
+                )
+
+            elif feature in INTEGER_FEATURES:
 
                 input_values[feature] = st.number_input(
                     feature,
@@ -529,11 +541,11 @@ with tab_metrics:
         metric_columns = st.columns(4)
 
         metric_names = [
-    "accuracy",
-    "precision_macro",
-    "recall_macro",
-    "f1_macro",
-]
+            "accuracy",
+            "precision_macro",
+            "recall_macro",
+            "f1_macro",
+        ]
 
         for index, metric_name in enumerate(metric_names):
 

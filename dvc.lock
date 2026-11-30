@@ -1,0 +1,126 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: Credit Card Defaulter Prediction.csv
+      hash: md5
+      md5: 817406455b1cabf4ca63890159905d54
+      size: 3386491
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: bf8a358d1ee5c94d83ad383e7f57741b
+      size: 3043
+    outs:
+    - path: data/ingested/credit_card_defaulters.csv
+      hash: md5
+      md5: db21f81fac90fc8032a7ea3b3f31537c
+      size: 3217590
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/ingested/credit_card_defaulters.csv
+      hash: md5
+      md5: db21f81fac90fc8032a7ea3b3f31537c
+      size: 3217590
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 8c6e5cc95e0fa733b7b5acf99f4dbc00
+      size: 4125
+    params:
+      params.yaml:
+        random_state: 42
+        test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: d5e8fc3292c3b010a577a0f56a9d60e3
+      size: 643428
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 74bdcd764908931896a9fb1cdc99e05e
+      size: 2571513
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: d5e8fc3292c3b010a577a0f56a9d60e3
+      size: 643428
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 74bdcd764908931896a9fb1cdc99e05e
+      size: 2571513
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 46d04a493a1f56b1d95422914375ea7c
+      size: 5069
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 52df1f04527bd5f4e4bab797506a9a71
+      size: 631434
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: feb8fdfb0610a0df3103b84dc7f45a1b
+      size: 2523561
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: f7bca87aa0b8bfe363ce5338f29fe301
+      size: 17988
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 5507654d6adf34230694fd8f4422f323
+      size: 71925
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: feb8fdfb0610a0df3103b84dc7f45a1b
+      size: 2523561
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 5507654d6adf34230694fd8f4422f323
+      size: 71925
+    - path: src/model_building.py
+      hash: md5
+      md5: 6143d9364b72ad99c8c7ab68246b034e
+      size: 21986
+    params:
+      params.yaml:
+        cv_folds: 5
+        measurement:
+          training_time_repeats: 3
+          prediction_n_samples: 50
+          prediction_repeats: 5
+        n_trials: 10
+        random_state: 42
+        selection:
+          max_accuracy_gap_pct: 5.0
+          accuracy_tolerance_pct: 1.0
+          weights:
+            model_size_mb: 0.4
+            training_time_seconds: 0.3
+            prediction_time_ms: 0.3
+          fallback_if_none_eligible: smallest_gap
+          gap_penalty_in_search: true
+          gap_penalty_weight: 1.0
+    outs:
+    - path: models/
+      hash: md5
+      md5: 323b9b9897b3b5204e25710eb7b9b66b.dir
+      size: 13039420
+      nfiles: 8
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: e501a61d54df2ffe5c3abf58909e0142
+      size: 2124
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: 1973619ccc6fcb255e5c09e49fac7c8a
+      size: 3239
+    - path: reports/model_selection.json
+      hash: md5
+      md5: ad45811d85c3c26ec7dbe795241c9a13
+      size: 5353
