@@ -409,7 +409,7 @@ with tab_predict:
         if st.button(
             "Predict Credit Default",
             type="primary",
-            use_container_width=True,
+            width="stretch",
         ):
 
             try:
@@ -507,7 +507,7 @@ with tab_predict:
 
                     st.dataframe(
                         probability_df,
-                        use_container_width=True,
+                        width="stretch",
                     )
 
                 st.success(
@@ -593,7 +593,7 @@ with tab_metrics:
 
             st.dataframe(
                 comparison_df,
-                use_container_width=True,
+                width="stretch",
             )
 
         except Exception as error:
@@ -761,7 +761,7 @@ with tab_monitoring:
 
                     st.dataframe(
                         drift_df,
-                        use_container_width=True,
+                        width="stretch",
                     )
 
                 except Exception as error:
@@ -785,7 +785,7 @@ with tab_monitoring:
         ):
             st.dataframe(
                 log_df.tail(10),
-                use_container_width=True,
+                width="stretch",
             )
 
     else:

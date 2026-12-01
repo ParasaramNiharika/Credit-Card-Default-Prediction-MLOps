@@ -1,0 +1,163 @@
+name: Credit Card Default Prediction CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.11"
+  IMAGE_NAME: credit-card-default-prediction
+
+jobs:
+
+  train:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install Project Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install dvc pytest pyyaml optuna mlflow tabulate
+
+      - name: Run Unit Tests
+        run: pytest tests/ -v
+
+      - name: Run DVC Machine Learning Pipeline
+        run: dvc repro
+
+      - name: Show Model Comparison
+        run: |
+          cat reports/model_comparison.md
+
+      - name: Model Quality Gate
+        run: |
+          python - <<'PY'
+          import json
+          import yaml
+          import sys
+
+          with open("reports/model_selection.json") as f:
+              selection = json.load(f)
+
+          with open("params.yaml") as f:
+              params = yaml.safe_load(f)
+
+          champion = selection["champion_model"]
+          accuracy = selection["champion_validation_accuracy"]
+          gap = selection["champion_accuracy_gap_pct"]
+
+          max_gap = params["selection"]["max_accuracy_gap_pct"]
+
+          print("Champion Model:", champion)
+          print("Validation Accuracy:", accuracy)
+          print("Accuracy Gap:", gap)
+          print("Maximum Allowed Gap:", max_gap)
+
+          if not 0 <= accuracy <= 1:
+              sys.exit("Invalid validation accuracy")
+
+          if gap > max_gap:
+              sys.exit("Model quality gate failed")
+
+          print("Model quality gate passed!")
+          PY
+
+      - name: Upload Model and Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-artifacts
+          path: |
+            models/model.pkl
+            reports/model_selection.json
+            reports/model_comparison.csv
+            reports/model_comparison.md
+            data/processed/train.csv
+          if-no-files-found: error
+
+  docker:
+    needs: train
+    runs-on: ubuntu-latest
+
+    env:
+      HAS_DOCKERHUB: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Model Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: model-artifacts
+          path: artifacts
+
+      - name: Place Model Files
+        run: |
+          mkdir -p models reports data/processed
+          cp artifacts/models/model.pkl models/model.pkl
+          cp artifacts/reports/* reports/
+          cp artifacts/data/processed/train.csv data/processed/train.csv
+
+      - name: Build Docker Image
+        run: |
+          docker build -t $IMAGE_NAME:latest .
+
+      - name: Run Docker Container
+        run: |
+          docker run -d \
+            --name credit-card-app \
+            -p 8501:8501 \
+            $IMAGE_NAME:latest
+
+      - name: Docker Smoke Test
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:8501/_stcore/health; then
+              echo "Application is healthy!"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Application failed to start"
+          docker logs credit-card-app
+          exit 1
+
+      - name: Login to Docker Hub
+        if: github.event_name == 'push' && env.HAS_DOCKERHUB == 'true'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push Docker Image
+        if: github.event_name == 'push' && env.HAS_DOCKERHUB == 'true'
+        run: |
+          IMAGE=${{ secrets.DOCKERHUB_USERNAME }}/$IMAGE_NAME
+
+          docker tag $IMAGE_NAME:latest $IMAGE:latest
+          docker tag $IMAGE_NAME:latest $IMAGE:${{ github.sha }}
+
+          docker push $IMAGE:latest
+          docker push $IMAGE:${{ github.sha }}
