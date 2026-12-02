@@ -41,7 +41,7 @@ jobs:
           pip install dvc pytest pyyaml optuna mlflow tabulate
 
       - name: Run Unit Tests
-        run: pytest tests/ -v
+        run: python -m pytest tests/ -v
 
       - name: Run DVC Machine Learning Pipeline
         run: dvc repro
