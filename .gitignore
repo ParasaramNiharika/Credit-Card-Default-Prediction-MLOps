@@ -23,3 +23,9 @@ models/*
 data/processed/train.csv
 
 data/monitoring/
+
+/models/
+/data/ingested/credit_card_defaulters.csv
+
+/models/
+/data/ingested/credit_card_defaulters.csv

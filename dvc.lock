@@ -9,8 +9,8 @@ stages:
       size: 3386491
     - path: src/data_ingestion.py
       hash: md5
-      md5: bf8a358d1ee5c94d83ad383e7f57741b
-      size: 3043
+      md5: 73a2e30047d08c78c4849b883286e6da
+      size: 3025
     outs:
     - path: data/ingested/credit_card_defaulters.csv
       hash: md5

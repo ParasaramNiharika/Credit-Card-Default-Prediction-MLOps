@@ -7,9 +7,9 @@ import pandas as pd
 # 1. DATASET PATHS
 # ============================================================
 
-RAW_PATH = Path(
-    "D:/Credit_Card_DP/Credit Card Defaulter Prediction.csv"
-)
+RAW_PATH = Path("Credit Card Defaulter Prediction.csv")
+    
+
 
 OUTPUT_PATH = Path(
     "data/ingested/credit_card_defaulters.csv"
