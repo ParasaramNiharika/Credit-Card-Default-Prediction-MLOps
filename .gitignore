@@ -1,31 +1,29 @@
+# Python environments
 myvenv/
 venv/
 .venv/
+
+# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# MLflow
 mlflow.db
 mlruns/
 artifacts/
+
+# Raw data (DVC-managed)
 Credit Card Defaulter Prediction.csv
 data/raw/
-data/ingested/
-data/processed/*
-!data/processed/train.csv
-*.pkl
-!models/
-models/*
-!models/model.pkl
-.env
-.streamlit/secrets.toml
-.ipynb_checkpoints/
 
-data/processed/train.csv
-
+# Monitoring data
 data/monitoring/
-
-/models/
-/data/ingested/credit_card_defaulters.csv
-
-/models/
+/best_model.pkl
+/model.pkl
 /data/ingested/credit_card_defaulters.csv
